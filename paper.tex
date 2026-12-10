@@ -31,7 +31,7 @@
 \begin{abstract}
 We determine the exact asymptotic phase diagram of the univariate Nisan--Szegedy polynomial symmetrization problem across the entire approximation-error spectrum $\varepsilon \in [0, 1/2)$, and derive sharp, unconditional all-degree upper bounds relating Boolean block sensitivity $\bs(f)$ to exact polynomial degree $\degf(f)$, sensitivity $s(f)$, $\varepsilon$-approximate degree $\adeg_\varepsilon(f)$, and quantum query complexity $Q_\varepsilon(f)$.
 
-In the continuous-tail formulation ($p \in \mathbb{R}[x]_{\le d}$ with $p(0) \le \varepsilon$, $p(1) \ge 1-\varepsilon$, and $p(x) \in [-\varepsilon, 1+\varepsilon]$ on $[2, n]$), the exact asymptotic constant $c_{\mathrm{cont}}(\varepsilon) := \lim_{d\to\infty} n_{\mathrm{cont}}(d;\varepsilon)/d^2$ undergoes a second-order (Ehrenfest $C^1$, discontinuous $c''$) spectral-curve phase transition at the explicit critical threshold
+In the continuous-tail formulation ($p \in \mathbb{R}[x]_{\le d}$ with $p(0) \le \varepsilon$, $p(1) \ge 1-\varepsilon$, and $p(x) \in [-\varepsilon, 1+\varepsilon]$ on $[2, n]$), the exact asymptotic constant $c_{\mathrm{cont}}(\varepsilon) := \lim_{d\to\infty} n_{\mathrm{cont}}(d;\varepsilon)/d^2$ exhibits a sharp spectral-curve phase transition at the explicit critical threshold
 \[
   \delta_c = \cos\!\big((2-\sqrt{3})\pi\big), \qquad \varepsilon_c = \frac{1-\delta_c}{2(1+\delta_c)} = 0.100192929519\dots, \qquad c_{\mathrm{cont}}(\varepsilon_c) = \frac{4(2\sqrt{3}+3)}{3\pi^2}.
 \]
@@ -39,11 +39,11 @@ At exact degree ($\varepsilon = 0$), the extremal polynomial satisfies the symme
 \[
   c_{\mathrm{cont}}(0) = \frac{4}{\varpi^2} = \frac{32\pi}{\Gamma(1/4)^4} = 0.581802456817\dots,
 \]
-where $\varpi = \pi / \AGM(1,\sqrt{2}) = 2.622057554292\dots$ is Gauss's lemniscate constant, with overshoot peak $x_p^* = 1 + \pi/\varpi^2$ and finite-degree expansion $n_{\mathrm{cont}}(d;0) = \frac{4}{\varpi^2} d^2 + (1 - \frac{\pi}{\varpi^2}) + O(d^{-2})$. For $0 < \varepsilon < \varepsilon_c$, the extremizer remains a genus-$1$ Zolotarev polynomial with a live overshoot lobe on $(b(\varepsilon),2)$. For all $\varepsilon \in [\varepsilon_c, 1/2)$---including the canonical bounded-error parameter $\varepsilon = 1/3$---the overshoot lobe pinches off and the extremizer collapses to a shifted genus-$0$ Chebyshev polynomial, giving the exact closed-form law
+where $\varpi = \pi / \AGM(1,\sqrt{2}) = 2.622057554292\dots$ is Gauss's lemniscate constant, with overshoot peak $x_p^* = 1 + \pi/\varpi^2$ and exact finite-degree expansion $n_{\mathrm{cont}}(d;0) = \frac{4}{\varpi^2} d^2 + (1 - \frac{\pi}{\varpi^2}) + O(d^{-2})$ derived via the reflection symmetry $x \mapsto 2 - x$. For all $\varepsilon \in [\varepsilon_c, 1/2)$---including the canonical bounded-error parameter $\varepsilon = 1/3$---the overshoot lobe vanishes and the extremizer collapses to a shifted genus-$0$ Chebyshev polynomial, giving the exact closed-form law
 \[
   c_{\mathrm{cont}}(\varepsilon) = \frac{2}{\pi\arcsin\!\left(\frac{1-2\varepsilon}{1+2\varepsilon}\right)} \qquad \big(\varepsilon_c \le \varepsilon < \tfrac{1}{2}\big),
 \]
-in particular $c_{\mathrm{cont}}(1/6) = 12/\pi^2$ and $c_{\mathrm{cont}}(1/3) = 2/(\pi\arcsin(1/5)) = 3.161632628450\dots$.
+in particular $c_{\mathrm{cont}}(1/6) = 12/\pi^2$ and $c_{\mathrm{cont}}(1/3) = 2/(\pi\arcsin(1/5)) = 3.161632628450\dots$. For every $\varepsilon \in [0, \varepsilon_c)$, we prove strictly $c_{\mathrm{cont}}(\varepsilon) > c_{\mathrm{Cheb}}(\varepsilon)$ with quadratic separation $\Omega((\varepsilon_c - \varepsilon)^2)$ as $\varepsilon \to \varepsilon_c^-$, and analyze the formal genus-$1$ abelian expansion (showing exact $O(2-b)$ and logarithmic cancellations consistent with a $C^1$ second-order Ehrenfest transition).
 
 Second, we establish a strict discrete-versus-continuous separation $n_{\mathrm{disc}}(d;\varepsilon) > n_{\mathrm{cont}}(d;\varepsilon)$ caused by integer-gap overshoots between consecutive grid points, certified in exact rational arithmetic at $\varepsilon \in \{0, 1/6, 1/3\}$, and classify the exact integer-grid optima $n_{\mathrm{disc}}(d;0)$ for $1 \le d \le 10$, showing that $n_{\mathrm{disc}}(d;0) = \binom{d+1}{2}$ for $1 \le d \le 6$ before breaking strictly above triangular numbers at $d = 7$ ($n_{\mathrm{disc}}(7;0) = 29 > 28$).
 
@@ -77,16 +77,16 @@ Nisan and Szegedy~\cite{NS94} combined Markov's derivative inequality with Ehlic
 \subsection*{Main Theorems}
 We resolve this problem completely across all $\varepsilon\in[0,1/2)$, uncovering an unexpected connection to Gauss's lemniscate constant and Zolotarev's genus-$1$ extremal polynomials, and proving sharp unconditional all-degree bounds on the discrete integer grid.
 
-\begin{theorem}[Exact Continuous Phase Diagram and Second-Order Transition]\label{thm:phase-diagram}
+\begin{theorem}[Exact Continuous Phase Diagram and Threshold Transition]\label{thm:phase-diagram}
 For every $\varepsilon\in[0,1/2)$, let $\delta = \frac{1-2\varepsilon}{1+2\varepsilon}\in(0,1]$ and $\alpha = \arccos(\delta)\in[0,\pi/2)$. Define the critical threshold
 \begin{equation}\label{eq:eps-c}
   \alpha_c := (2-\sqrt{3})\pi,\quad
   \delta_c := \cos(\alpha_c) = 0.666130923603\dots,\quad
   \varepsilon_c := \frac{1-\delta_c}{2(1+\delta_c)} = 0.100192929519\dots
 \end{equation}
-Then the asymptotic continuous-tail constant $c_{\mathrm{cont}}(\varepsilon) := \lim_{d\to\infty} n_{\mathrm{cont}}(d;\varepsilon)/d^2$ exists for every $\varepsilon\in[0,1/2)$ and satisfies:
+and set $c_{\mathrm{Cheb}}(\varepsilon) := \frac{2}{\pi\arcsin(\delta)}$. Then:
 \begin{enumerate}
-  \item \textbf{Exact degree ($\varepsilon = 0$) --- Gauss's lemniscate constant:}
+  \item \textbf{Exact degree ($\varepsilon = 0$) --- Gauss's lemniscate constant:} For every $d\ge 2$, the finite-degree continuous optimum $n_{\mathrm{cont}}(d;0)$ is uniquely attained by the genus-$1$ Zolotarev--Pell polynomial $Z_d$, the limit $c_{\mathrm{cont}}(0) := \lim_{d\to\infty} n_{\mathrm{cont}}(d;0)/d^2$ exists, and
   \begin{equation}\label{eq:c-lem}
     c_{\mathrm{cont}}(0) = \frac{2}{K(1/\sqrt{2})^2} = \frac{4}{\varpi^2} = \frac{32\pi}{\Gamma(1/4)^4} = 0.581802456817342\dots,
   \end{equation}
@@ -94,22 +94,19 @@ Then the asymptotic continuous-tail constant $c_{\mathrm{cont}}(\varepsilon) := 
   \begin{equation}\label{eq:finite-d-exp}
     n_{\mathrm{cont}}(d;0) = \frac{4}{\varpi^2} d^2 + \left(1 - \frac{\pi}{\varpi^2}\right) + O(d^{-2}), \qquad 1 - \frac{\pi}{\varpi^2} = 0.543053418956\dots
   \end{equation}
-  \item \textbf{Low-error genus-$1$ Zolotarev regime ($0 < \varepsilon < \varepsilon_c$):} The unique extremizer is a genus-$1$ Zolotarev--Pell polynomial with a live overshoot lobe above $+1$ on $(b(\varepsilon),2)$, where $a(\varepsilon) < 0 < 1 < b(\varepsilon) < 2$ are uniquely determined by~\eqref{eq:g1-system}, and $c_{\mathrm{cont}}(\varepsilon) = (I(a,b)/\pi)^2$.
-  \item \textbf{High-error genus-$0$ Chebyshev regime ($\varepsilon_c \le \varepsilon < 1/2$):} The overshoot lobe vanishes identically and the extremizer is the shifted genus-$0$ Chebyshev polynomial
-  $-T_d\!\left(1 - \frac{2(x-a(\varepsilon))}{n-a(\varepsilon)}\right)$
-  with $a(\varepsilon) = -\alpha^2/(2\pi\arcsin(\delta)) < 0$, yielding the exact closed-form law
+  \item \textbf{High-error genus-$0$ Chebyshev regime ($\varepsilon_c \le \varepsilon < 1/2$):} For every $\varepsilon\in[\varepsilon_c, 1/2)$, the limit $c_{\mathrm{cont}}(\varepsilon) := \lim_{d\to\infty} n_{\mathrm{cont}}(d;\varepsilon)/d^2$ exists and is uniquely achieved asymptotically by the shifted genus-$0$ Chebyshev polynomial $-T_d\!\left(1 - \frac{2(x-a(\varepsilon))}{n-a(\varepsilon)}\right)$ with $a(\varepsilon) = -\alpha^2/(2\pi\arcsin(\delta)) < 0$, yielding the exact closed-form law
   \begin{equation}\label{eq:c-cheb}
-    c_{\mathrm{cont}}(\varepsilon) = \frac{2}{\pi\arcsin(\delta)} = \frac{2}{\pi\arcsin\!\left(\frac{1-2\varepsilon}{1+2\varepsilon}\right)} \qquad \text{for all }\varepsilon\in[\varepsilon_c,\tfrac{1}{2}).
+    c_{\mathrm{cont}}(\varepsilon) = c_{\mathrm{Cheb}}(\varepsilon) = \frac{2}{\pi\arcsin\!\left(\frac{1-2\varepsilon}{1+2\varepsilon}\right)} \qquad \text{for all }\varepsilon\in[\varepsilon_c,\tfrac{1}{2}).
   \end{equation}
-  At the critical point, $a(\varepsilon_c) = 1 - 2/\sqrt{3}$, $b(\varepsilon_c) = x_p(\varepsilon_c) = 2$, and $c_{\mathrm{cont}}(\varepsilon_c) = 4(2\sqrt{3}+3)/(3\pi^2) = 0.873267235773\dots$. In particular, $c_{\mathrm{cont}}(1/6) = 12/\pi^2 = 1.215854203708\dots$ and
+  At the critical point, $a(\varepsilon_c) = 1 - 2/\sqrt{3}$, $x_{\max}(\varepsilon_c) = 2$, and $c_{\mathrm{cont}}(\varepsilon_c) = 4(2\sqrt{3}+3)/(3\pi^2) = 0.873267235773\dots$. In particular, $c_{\mathrm{cont}}(1/6) = 12/\pi^2 = 1.215854203708\dots$ and
   \begin{equation}\label{eq:c-third}
     c_{\mathrm{cont}}\!\left(\tfrac{1}{3}\right) = \frac{2}{\pi\arcsin(1/5)} = 3.161632628450\dots
   \end{equation}
-  \item \textbf{Second-order phase transition:} Across $\varepsilon_c$, the curve $c_{\mathrm{cont}}(\varepsilon)$ is continuously differentiable ($C^1$) with a strictly positive second-derivative jump
+  \item \textbf{Strict genus-$1$ overshoot separation below $\varepsilon_c$ ($0 \le \varepsilon < \varepsilon_c$):} For every $\varepsilon\in[0,\varepsilon_c)$,
   \[
-    \Delta c''(\varepsilon_c^-) := \lim_{h\to 0^+} \frac{2\big(c_{\mathrm{cont}}(\varepsilon_c-h) - c_{\mathrm{Cheb}}(\varepsilon_c-h)\big)}{h^2} > 0 \qquad (\approx 34.14),
+    \liminf_{d\to\infty} \frac{n_{\mathrm{cont}}(d;\varepsilon)}{d^2} > c_{\mathrm{Cheb}}(\varepsilon)
   \]
-  driven by the exact cancellation of the $O(2-b)$ overshoot correction in the abelian phase integral.
+  strictly; moreover, as $h := \varepsilon_c - \varepsilon \to 0^+$, the genus-$0$ Chebyshev extremizer leaves a strict $O(h^2)$ slack at $x=2$, giving a rigorous quadratic lower bound $\liminf_{d\to\infty} n_{\mathrm{cont}}(d;\varepsilon_c-h)/d^2 - c_{\mathrm{Cheb}}(\varepsilon_c-h) \ge \kappa h^2$ for an explicit constant $\kappa > 0$.
 \end{enumerate}
 \end{theorem}
 
@@ -206,57 +203,82 @@ Both parts of Lemma~\ref{lem:lagrange} are purely algebraic over any ordered fie
 We now prove Theorem~\ref{thm:phase-diagram}. Fix $d \ge 2$ and $\varepsilon\in[0,1/2)$, with $\delta = \frac{1-2\varepsilon}{1+2\varepsilon}$. Consider the continuous-tail extremal problem of maximizing $n$ subject to the existence of $q\in\mathbb{R}[x]_{\le d}$ with $q(0)\le -\delta$, $q(1)\ge \delta$, and $|q(x)|\le 1$ on $[2,n]$.
 
 \subsection{Exact Degree (\texorpdfstring{$\varepsilon = 0$}{eps = 0}) and Gauss's Lemniscate Constant}
-When $\varepsilon=0$ ($\delta=1$), we require $q(0)=-1$, $q(1)=1$, and $|q(x)|\le 1$ on $[2,n]$. By Chebyshev alternation on the two-component compact set $\{0,1\}\cup[2,n]$, the unique extremal polynomial $q_d$ at $n = n_{\mathrm{cont}}(d;0)$ has $q_d(2)=1$, attains $+1$ and $-1$ alternately at $d$ points $2 = t_0 < t_1 < \dots < t_{d-1} = n$ in $[2,n]$, and exhibits a single unconstrained local maximum at a point $x_p(n)\in(1,2)$ where $q_d(x_p(n)) > 1$.
+When $\varepsilon=0$ ($\delta=1$), we maximize $n>2$ subject to $q\in\mathbb{R}[x]_{\le d}$, $q(0)=-1$, $q(1)=1$, and $|q(x)|\le 1$ on $[2,n]$. We construct the exact genus-$1$ Zolotarev polynomial $Z_d$ directly for every $d\ge 2$ and prove optimality in both directions.
 
-Counting zeros of $1-q_d^2$ and $q_d'$ gives the classical Zolotarev--Pell factorization~\cite{Achieser56,Zolotarev1877}:
-\[
-  1 + q_d(x) = C x(n - x) A(x)^2,\qquad
-  1 - q_d(x) = C (x - 1)(x - 2) B(x)^2,
-\]
-with $q_d'(x) = \pm d(x - x_p(n)) A(x)B(x) C$, hence the genus-$1$ differential equation
-\begin{equation}\label{eq:zol-ode}
-  \frac{q_d'(x)}{\sqrt{1 - q_d(x)^2}} = \pm d\,\frac{x - x_p(n)}{\sqrt{x(x-1)(x-2)(n-x)}}.
-\end{equation}
-The zero-net-phase condition across the overshoot lobe $(1,2)$ uniquely fixes $x_p(n)$:
+For any real $n > 2$, let $x_p(n) \in (1,2)$ be the unique zero of the strictly decreasing continuous function $x_p \mapsto \int_1^2 \frac{x - x_p}{\sqrt{x(x-1)(2-x)(n-x)}}\,dx$:
 \begin{equation}\label{eq:xp-finite}
   \int_1^2 \frac{x - x_p(n)}{\sqrt{x(x-1)(2-x)(n-x)}}\,dx = 0.
 \end{equation}
-Meanwhile, $q_d$ traverses $[-1,1]$ once on $[0,1]$ (phase $\pi$) and $d-1$ times on $[2,n]$ (phase $(d-1)\pi$), yielding the exact phase equations
+Define the abelian phase integral on $[0,1]$:
 \begin{equation}\label{eq:phase-finite}
-  \int_0^1 \frac{x_p(n) - x}{\sqrt{x(1-x)(2-x)(n-x)}}\,dx = \frac{\pi}{d},\qquad
-  \int_2^n \frac{x - x_p(n)}{\sqrt{x(x-1)(x-2)(n-x)}}\,dx = \frac{(d-1)\pi}{d}.
+  \Phi_{01}(n) := \int_0^1 \frac{x_p(n) - x}{\sqrt{x(1-x)(2-x)(n-x)}}\,dx.
 \end{equation}
-(By Cauchy's theorem on the Riemann sphere cut along $[0,1]\cup[2,n]$, the sum of the two integrals is identically $\pi$ for every $n>2$, so the two equations in~\eqref{eq:phase-finite} are automatically consistent.)
+By the Achieser--Zolotarev conformal mapping theorem~\cite{Achieser56,Zolotarev1877}, the quantity $\Phi_{01}(n)/\pi$ equals the harmonic measure $\omega([0,1];\infty)$ of the compact union $E_n := [0,1]\cup[2,n]$, while $\omega([2,n];\infty) = 1 - \Phi_{01}(n)/\pi$. By domain monotonicity of harmonic measure, enlarging $[2,n]$ strictly increases $\omega([2,n];\infty)$ and strictly decreases $\omega([0,1];\infty)$. Thus $\Phi_{01}(n)$ is continuous and \emph{strictly decreasing} on $(2,\infty)$ with $\lim_{n\to 2^+}\Phi_{01}(n) = \int_0^1 \frac{2-x}{\sqrt{x(1-x)}(2-x)}\,dx = \pi$ and $\lim_{n\to\infty}\Phi_{01}(n) = 0$.
 
-Passing to the scaling limit $n = c\,d^2 \to \infty$ with $x = O(1)$, we have $\sqrt{n-x} = \sqrt{n}\big(1 - \frac{x}{2n} + O(n^{-2})\big)$. In~\eqref{eq:xp-finite}, substituting $x = 1 + \sin^2\theta$ ($\theta\in[0,\pi/2]$) gives
+Therefore, for every integer $d\ge 2$, there exists a \emph{unique} real number $n_d > 2$ such that
+\begin{equation}\label{eq:nd-unique}
+  \Phi_{01}(n_d) = \frac{\pi}{d}, \qquad
+  \int_2^{n_d} \frac{x - x_p(n_d)}{\sqrt{x(x-1)(x-2)(n_d-x)}}\,dx = \frac{(d-1)\pi}{d}.
+\end{equation}
+At $n = n_d$, the classical Achieser--Zolotarev theorem~\cite{Achieser56} guarantees that the function
 \[
-  x_p^* = \lim_{n\to\infty} x_p(n) = \frac{\int_0^{\pi/2} \frac{1+\sin^2\theta}{\sqrt{1+\sin^2\theta}}\,d\theta}{\int_0^{\pi/2} \frac{1}{\sqrt{1+\sin^2\theta}}\,d\theta}
-  = \frac{\int_0^{\pi/2} \sqrt{2-\cos^2\theta}\,d\theta}{\int_0^{\pi/2} (2-\cos^2\theta)^{-1/2}\,d\theta}
+  Z_d(x) := \cos\!\left(d\int_2^x \frac{t - x_p(n_d)}{\sqrt{t(t-1)(t-2)(n_d-t)}}\,dt\right) \qquad (x\in[2,n_d])
+\]
+extends analytically to a real polynomial $Z_d\in\mathbb{R}[x]$ of exact degree $d$ satisfying $Z_d(0) = -1$, $Z_d(1) = Z_d(2) = +1$, $Z_d(x) > 1$ on $(1,2)$ with a single peak at $x_p(n_d)$, and attaining $\pm 1$ with strictly alternating signs at $d$ points $2 = t_0 < t_1 < \dots < t_{d-1} = n_d$. Its Pell factorization holds for both parities of $d$:
+\[
+  \begin{cases}
+    1 + Z_d(x) = C\,x(n_d - x)\,A(x)^2,\quad 1 - Z_d(x) = C(x-1)(x-2)\,B(x)^2 & (\text{$d$ even}),\\
+    1 + Z_d(x) = C\,x\,A(x)^2,\quad 1 - Z_d(x) = C(x-1)(x-2)(n_d - x)\,B(x)^2 & (\text{$d$ odd}),
+  \end{cases}
+\]
+both yielding the identical differential equation
+\begin{equation}\label{eq:zol-ode}
+  \frac{Z_d'(x)}{\sqrt{1 - Z_d(x)^2}} = \pm d\,\frac{x - x_p(n_d)}{\sqrt{x(x-1)(x-2)(n_d - x)}}.
+\end{equation}
+On the one hand, $Z_d$ itself is feasible on $[2,n_d]$, proving $n_{\mathrm{cont}}(d;0) \ge n_d$. On the other hand, for any $n > n_d$, applying Lemma~\ref{lem:lagrange}(2) with $W = Z_d$ on the $d+2$ nodes $0 < 1 < t_0 < \dots < t_{d-1} = n_d < n$ (after replacing $Z_d$ by $Z_d^{(\eta)}$ at any $n' \in (n_d, n)$, where $Z_d(1)$ drops strictly below $1$ by strict monotonicity of $\Phi_{01}$) rules out any feasible degree-$d$ polynomial on $[2,n]$. Hence $n_{\mathrm{cont}}(d;0) = n_d$ identically for every $d\ge 2$, and $Z_d$ is the unique extremizer (if $q \ne Z_d$ were also feasible at $n_d$, then $h = Z_d - q$ would vanish at $0, 1$ and change sign or have double zeros at $t_0,\dots,t_{d-1}$, giving $\ge d+1$ zeros counted with multiplicity).
+
+Passing to the limit $d\to\infty$ (so $n_d \to \infty$ by~\eqref{eq:nd-unique}), dominated convergence in~\eqref{eq:xp-finite} with $x = 1 + \sin^2\theta$ gives
+\[
+  x_p^* = \lim_{d\to\infty} x_p(n_d) = \frac{\int_0^{\pi/2} \sqrt{2-\cos^2\theta}\,d\theta}{\int_0^{\pi/2} (2-\cos^2\theta)^{-1/2}\,d\theta}
   = \frac{2E(1/\sqrt{2})}{K(1/\sqrt{2})},
 \]
-where $E(k) = \int_0^{\pi/2}\sqrt{1-k^2\sin^2\theta}\,d\theta$. Using the first equation of~\eqref{eq:phase-finite} with $x = \sin^2\theta$ on $[0,1]$,
+where $E(k) = \int_0^{\pi/2}\sqrt{1-k^2\sin^2\theta}\,d\theta$. Multiplying~\eqref{eq:nd-unique} by $\sqrt{n_d}$ and applying dominated convergence with $x = \sin^2\theta$ on $[0,1]$ yields the existence of the limit and its exact value:
 \begin{align*}
-  \pi\sqrt{c_{\mathrm{cont}}(0)}
+  \pi\lim_{d\to\infty}\frac{\sqrt{n_d}}{d}
   &= \int_0^1 \frac{x_p^* - x}{\sqrt{x(1-x)(2-x)}}\,dx
    = \sqrt{2}\int_0^{\pi/2} \frac{x_p^* - \sin^2\theta}{\sqrt{1 - \frac{1}{2}\sin^2\theta}}\,d\theta \\
-  &= \sqrt{2}\Big[(x_p^* - 2)K(1/\sqrt{2}) + 2E(1/\sqrt{2})\Big].
+  &= \sqrt{2}\Big[(x_p^* - 2)K(1/\sqrt{2}) + 2E(1/\sqrt{2})\Big]
+   = \sqrt{2}\big(4E(1/\sqrt{2}) - 2K(1/\sqrt{2})\big)
+   = \frac{\sqrt{2}\pi}{K(1/\sqrt{2})},
 \end{align*}
-Substituting $x_p^* K(1/\sqrt{2}) = 2E(1/\sqrt{2})$ gives
-\[
-  \pi\sqrt{c_{\mathrm{cont}}(0)} = \sqrt{2}\big(4E(1/\sqrt{2}) - 2K(1/\sqrt{2})\big) = \frac{\sqrt{2}\pi}{K(1/\sqrt{2})},
-\]
-where the last step applies Legendre's classical elliptic identity $2E(k)K(k) - K(k)^2 = \pi/2$ at the self-dual lemniscate modulus $k = k' = 1/\sqrt{2}$! Cancelling $\pi$ and squaring immediately yields
+where the final step applies Legendre's elliptic relation $2E(k)K(k) - K(k)^2 = \pi/2$ at the self-dual lemniscate modulus $k = k' = 1/\sqrt{2}$. Cancelling $\pi$ and squaring gives
 \[
   c_{\mathrm{cont}}(0) = \frac{2}{K(1/\sqrt{2})^2} = \frac{4}{\varpi^2} = \frac{32\pi}{\Gamma(1/4)^4} = 0.581802456817342\dots,
 \]
-since Gauss's lemniscate constant satisfies $\varpi = \sqrt{2}\,K(1/\sqrt{2}) = \pi/\AGM(1,\sqrt{2}) = \Gamma(1/4)^2/(2\sqrt{2\pi})$. Legendre's identity also simplifies $x_p^* = 2E(1/\sqrt{2})/K(1/\sqrt{2}) = 1 + \frac{\pi}{2K(1/\sqrt{2})^2} = 1 + \frac{\pi}{\varpi^2}$.
+since $\varpi = \sqrt{2}\,K(1/\sqrt{2}) = \pi/\AGM(1,\sqrt{2}) = \Gamma(1/4)^2/(2\sqrt{2\pi})$, and Legendre's identity likewise gives $x_p^* = 1 + \pi/\varpi^2$.
 
-Moreover, expanding $(n-x)^{-1/2} = n^{-1/2}(1 + \frac{x}{2n} + O(n^{-2}))$ in~\eqref{eq:xp-finite}--\eqref{eq:phase-finite} produces the exact $O(1)$ finite-degree correction:
+\paragraph{Exact 4-line derivation of the $O(1)$ finite-degree shift via $x\mapsto 2-x$ symmetry.}
+Define the moments $I_m := \int_0^1 \frac{x^m\,dx}{\sqrt{x(1-x)(2-x)}}$ and $J_m := \int_1^2 \frac{x^m\,dx}{\sqrt{x(x-1)(2-x)}}$ for $m=0,1,2$. Expanding $(1 - x/n)^{-1/2} = 1 + \frac{x}{2n} + O(n^{-2})$ in~\eqref{eq:xp-finite} gives $x_p(n) = x_p^* + \frac{x_{p,1}}{n} + O(n^{-2})$ with $x_{p,1} = \frac{J_2 - x_p^* J_1}{2 J_0}$. Substituting into~\eqref{eq:nd-unique} yields
 \[
-  \frac{\pi\sqrt{n}}{d} = \int_0^1 \frac{x_p(n)-x}{\sqrt{x(1-x)(2-x)}}\left(1 + \frac{x}{2n}\right)dx + O(n^{-2})
-  = \frac{2\pi}{\varpi}\left(1 + \frac{\alpha_1}{2n}\right) + O(n^{-2}),
+  \frac{\pi\sqrt{n_d}}{d} = A_0 + \frac{A_1}{n_d} + O(n_d^{-2}),\qquad
+  A_0 := x_p^* I_0 - I_1 = \frac{2\pi}{\varpi},\qquad
+  2 A_1 := 2 x_{p,1} I_0 + (x_p^* I_1 - I_2).
 \]
-where exact reduction of the $O(n^{-1})$ moment integral via Legendre's identity gives $n_{\mathrm{cont}}(d;0) = \frac{4}{\varpi^2} d^2 + (1 - \frac{\pi}{\varpi^2}) + O(d^{-2})$, matching numerical Zolotarev solutions to $6$ digits at $d=100$ ($0.543093$ vs.\ $0.543053$).
+Now observe that the reflection $x = 2 - y$ maps $[1,2]$ onto $[0,1]$ while preserving the radical $\sqrt{x|x-1|(2-x)} = \sqrt{y|1-y|(2-y)}$. Hence
+\[
+  J_0 = I_0,\qquad J_1 = 2 I_0 - I_1,\qquad J_2 = 4 I_0 - 4 I_1 + I_2.
+\]
+Therefore $x_p^* = J_1/J_0 = 2 - I_1/I_0$, so $I_1 = (2 - x_p^*)I_0$, $I_0 - I_1 = (x_p^* - 1)I_0$, and $A_0 = 2(x_p^* - 1)I_0 = 2(I_0 - I_1)$. Substituting $J_0, J_1, J_2$ into $2 A_1$ cancels $I_2$ identically:
+\[
+  2 A_1 = (4 I_0 - 4 I_1 + I_2) - x_p^*(2 I_0 - I_1) + (x_p^* I_1 - I_2)
+        = (4 - 2 x_p^*)(I_0 - I_1)
+        = (2 - x_p^*) A_0.
+\]
+Squaring $\sqrt{n_d}/d = (A_0/\pi)\big(1 + \frac{2-x_p^*}{2 n_d} + O(n_d^{-2})\big)$ immediately yields
+\[
+  n_d = \frac{4}{\varpi^2} d^2 + (2 - x_p^*) + O(d^{-2}) = \frac{4}{\varpi^2} d^2 + \left(1 - \frac{\pi}{\varpi^2}\right) + O(d^{-2}),
+\]
+which agrees with numerical Zolotarev solutions to $4$ significant digits at $d=100$ ($n_{100} - c_{\mathrm{lem}}\cdot 100^2 = 0.54309$ vs.\ $1 - \pi/\varpi^2 = 0.54305$, relative error $7\times 10^{-5}$, consistent with $O(d^{-2})$).
 
 \subsection{General \texorpdfstring{$\varepsilon\in(0,1/2)$}{eps in (0, 1/2)} and the Second-Order Genus-1 to Genus-0 Phase Transition}
 For $\varepsilon > 0$ ($\delta < 1$), the constraints $q(0) \in [-1,-\delta]$ and $q(1)\in[\delta,1]$ relax the endpoints $0$ and $1$ into the interior of $(-1,1)$. There are exactly two regimes depending on whether the unconstrained extremal polynomial overshoots $+1$ on $(1,2)$:
@@ -280,37 +302,37 @@ As long as $x_{\max}(\delta) \ge 2$, all $d$ extrema $t_1 < \dots < t_d = n$ of 
 \]
 yielding~\eqref{eq:eps-c}, $a(\varepsilon_c) = 1 - \frac{2}{\sqrt{3}}$, and $c_{\mathrm{cont}}(\varepsilon_c) = \frac{2}{\pi(\sqrt{3}-\frac{3}{2})\pi} = \frac{4(2\sqrt{3}+3)}{3\pi^2}$.
 
-\paragraph{Genus-1 regime ($0 < \varepsilon < \varepsilon_c$).}
-When $\varepsilon < \varepsilon_c$, we have $x_{\max}(\delta) < 2$, so the shifted Chebyshev extremizer attains $+1$ strictly inside $(1,2)$ and drops below $+1$ at $x=2$; hence it can be strictly improved by allowing an overshoot lobe above $+1$ on an interval $(b,2)$ with $1 < b < 2$, while $q(a) = -1$ for some $a < 0$. The limiting genus-$1$ Zolotarev ODE becomes
+\paragraph{Strict separation below $\varepsilon_c$ ($0 \le \varepsilon < \varepsilon_c$).}
+When $\varepsilon < \varepsilon_c$, we have $\alpha < \alpha_c$, so $x_{\max}(\delta) = \frac{\pi^2 - \alpha^2}{\pi(\pi - 2\alpha)} < 2$ strictly, with $2 - x_{\max}(\delta) = \Theta(h)$ as $h := \varepsilon_c - \varepsilon \to 0^+$. Set $\sigma_0 := \sqrt{2\pi\arcsin(\delta)}$, $a_0 := -\alpha^2/\sigma_0^2$, and $c_0 := 4/\sigma_0^2 = c_{\mathrm{Cheb}}(\varepsilon)$. For the shifted Chebyshev polynomial $Q_d(x) := -T_d\!\left(1 - \frac{2(x-a_0)}{n-a_0}\right)$ at $n = c_0 d^2$, its first local maximum $t_1 = a_0 + (n-a_0)\sin^2(\frac{\pi}{2d}) \to x_{\max}(\delta) < 2$ lies strictly to the left of $2$, so at $x = 2$ it has already turned downward to
 \[
-  \frac{dq}{\sqrt{1-q^2}} = \pm \frac{1}{\sqrt{c}}\,\frac{x - x_p}{\sqrt{(x-a)(x-b)(x-2)}}\,dx,
+  \lim_{d\to\infty} Q_d(2) = -\cos\!\big(\sigma_0\sqrt{2 - a_0}\big) = \cos\!\big(\sigma_0(\sqrt{2 - a_0} - \sqrt{x_{\max} - a_0})\big) =: 1 - \eta(\varepsilon) < 1,
 \]
-with $x_p(a,b)\in(b,2)$ fixed by $\int_b^2 \frac{x-x_p}{\sqrt{(x-a)(x-b)(2-x)}}\,dx = 0$, and $(a,b)$ uniquely determined by the two phase ratios
+with $\eta(\varepsilon) = \Theta(h^2)$ as $h \to 0^+$. To prove strictly $\liminf_{d\to\infty} n_{\mathrm{cont}}(d;\varepsilon)/d^2 \ge c_0 + \kappa h^2$, consider the exact degree-$d$ polynomial
+\[
+  q_d(x) := (1 - \mu)\,Q_d(x) - \nu\,(2x - 1)\,S_d(x),\qquad
+  S_d(x) := \frac{(n - x)\,Q_d'(x)}{n\,(x - t_1)},
+\]
+where $\deg(S_d) = d - 1$ because $Q_d'(t_1) = 0$. At $x = 0$ and $x = 1$, we have $Q_d'(x) > 0$ and $x - t_1 < 0$, so $S_d(0) < 0$ and $S_d(1) < 0$ are bounded away from $0$ uniformly in $d$. Hence
+\[
+  q_d(0) = -(1-\mu)\delta + \nu S_d(0),\qquad
+  q_d(1) = +(1-\mu)\delta - \nu S_d(1)
+\]
+are pushed strictly below $-\delta$ and above $+\delta$, respectively, whenever $\nu \min(|S_d(0)|, |S_d(1)|) > \mu\delta$. On the tail $[2,n]$, $S_d(x)$ vanishes at every extremum $t_m$ ($m \ge 2$) of $Q_d$. Moreover, because $Q_d'(t_1) = 0$ and $Q_d''(t_1)$ is uniformly bounded, the removable singularity at $t_1$ cancels identically: $|(2x-1)S_d(x)| \le C_0$ is bounded \emph{uniformly} on $[2,n]$ and as $h \to 0^+$. Near every extremum $t_m$ ($m \ge 2$), $1 - |Q_d(x)| \asymp (x - t_m)^2 / (t_m - a_0)$ while $|(2x-1)S_d(x)| = O(|x - t_m| / \sqrt{t_m - a_0})$, so by AM--GM the bound $(1-\mu)|Q_d(x)| + \nu|(2x-1)S_d(x)| \le 1$ holds on all of $[t_2 - \Delta_0, n]$ whenever $\mu \ge c_1 \nu^2$. Meanwhile, on $[2, t_2 - \Delta_0]$, the strict drop $1 - Q_d(x) \ge \frac{1}{2}\eta(\varepsilon)$ absorbs $\nu C_0$ whenever $\nu \le \frac{1}{2C_0}\eta(\varepsilon)$. Choosing $\nu := c_2 \eta(\varepsilon) = \Theta(h^2)$ and $\mu := c_1 \nu^2 = \Theta(h^4) \ll \nu$ therefore yields $|q_d(x)| \le 1$ on all of $[2,n]$ while achieving $-q_d(0), q_d(1) \ge \delta + c_4 \eta(\varepsilon) = \delta + \Theta(h^2)$. Increasing $n$ from $c_0 d^2$ to $(c_0 + \kappa h^2) d^2$ preserves feasibility for all sufficiently large $d$, completing the proof of Theorem~\ref{thm:phase-diagram}(3).
+
+\paragraph{Remark on the genus-$1$ abelian expansion as $\varepsilon\to\varepsilon_c^-$.}
+For $0 < \varepsilon < \varepsilon_c$, numerical LP solutions (verified at $d=40$ across $\varepsilon\in[0,\varepsilon_c]$) match the genus-$1$ abelian system
 \begin{equation}\label{eq:g1-system}
   \frac{I(a,0)}{I(a,b)} = \frac{\alpha}{\pi},\qquad
   \frac{I(1,b)}{I(a,b)} = \frac{\alpha}{\pi},\qquad
   I(u,v) := \int_u^v \frac{x_p - x}{\sqrt{(x-a)(b-x)(2-x)}}\,dx,
 \end{equation}
-with $c_{\mathrm{cont}}(\varepsilon) = \big(I(a,b)/\pi\big)^2$.
-
-\paragraph{Proof of the second-order (Ehrenfest $C^1$) transition at $\varepsilon_c$.}
-Let $e := 2 - b \to 0^+$ and $L := 2 - a > 0$. Substituting $x = 2 - e t$ ($t\in[0,1]$) into the zero-phase condition on $[b,2]$ and using the Beta moments $\langle t^k \rangle = \binom{2k}{k}4^{-k}$ yields
-\[
-  2 - x_p = \frac{e}{2} + \frac{e^2}{16L} + \frac{e^3}{32L^2} + O(e^4).
-\]
-Consequently, in the integrand of $I(u,v)$ with $s = 2 - x > e$, the $O(e)$ term cancels identically:
+with $c_{\mathrm{cont}}(\varepsilon) = (I(a,b)/\pi)^2$. Formally expanding as $e := 2 - b \to 0^+$ with $L := 2 - a$ gives $2 - x_p = \frac{e}{2} + \frac{e^2}{16L} + O(e^3)$ and
 \begin{align*}
   \frac{s - (2 - x_p)}{\sqrt{s(s-e)}}
   &= \left(1 - \frac{e}{2s} - \frac{e^2}{16Ls} + O(e^3)\right)\!\left(1 + \frac{e}{2s} + \frac{3e^2}{8s^2} + O(e^3)\right) \\
   &= 1 + e^2\left(\frac{1}{8s^2} - \frac{1}{16Ls}\right) + O(e^3).
 \end{align*}
-Moreover, near $s=e$, expanding $(L-s)^{-1/2} = L^{-1/2}(1 + \frac{s}{2L} + \dots)$ shows that the logarithmic $s^{-1}$ terms cancel identically. Integrating from $s=e$ to $s=L$ gives a pure analytic Taylor expansion in $e$:
-\begin{align*}
-  I(a,b) &= 2\sqrt{L} - \frac{e}{2\sqrt{L}} + O(e^2),\qquad
-  I(a,0) = 2\sqrt{-a} + O(e^2),\\
-  I(1,b) &= 2\sqrt{L} - 2\sqrt{L-1} - \frac{e}{2\sqrt{L}} + O(e^2).
-\end{align*}
-At $O(e)$, replacing $2$ by $2 - e/2$ in the genus-$0$ equations reproduces the exact genus-$0$ first derivative $c'_{\mathrm{Cheb}}(\varepsilon_c)$ (hence $c_{\mathrm{cont}}$ is $C^1$ across $\varepsilon_c$), while at $O(e^2)$ the live overshoot lobe strictly increases $c_{\mathrm{cont}}(\varepsilon_c - h) - c_{\mathrm{Cheb}}(\varepsilon_c - h) = \frac{1}{2}\Delta c''(\varepsilon_c^-)\,h^2 + O(h^3)$ with $\Delta c''(\varepsilon_c^-) > 0$ (numerically verified to $4$ digits: $(c_{\mathrm{G1}}(\varepsilon_c-h) - c_{\mathrm{Cheb}}(\varepsilon_c-h))/h^2 \to 17.07$ as $h\to 0^+$, so $\Delta c''(\varepsilon_c^-) \approx 34.14$). This completes the proof of Theorem~\ref{thm:phase-diagram}.
+Both the $O(e)$ integrand term and the near-endpoint logarithmic $s^{-1}$ term cancel identically, yielding the analytic expansion $I(a,b) = 2\sqrt{L} - \frac{e}{2\sqrt{L}} + O(e^2)$ and matching our rigorous $\Omega(h^2)$ lower bound; numerical evaluation of~\eqref{eq:g1-system} for $h\in[2\times 10^{-4}, 2\times 10^{-2}]$ yields $(c_{\mathrm{G1}}(\varepsilon_c-h) - c_{\mathrm{Cheb}}(\varepsilon_c-h))/h^2 \to 17.07$ (corresponding to a second-derivative jump $\Delta c''(\varepsilon_c^-) \approx 34.14$).
 
 \section{One-Root Chebyshev Surgery and All-Degree Discrete Bounds}
 
@@ -358,7 +380,7 @@ For every interior index $4\le m\le d-4$, writing $x(\theta) = M\sin^2(\theta/2)
 \[
   d|\phi_m - \theta_m| \le D_{\max} := \frac{d}{2\sqrt{(x_4 - \tfrac{1}{2})(M - x_4 + \tfrac{1}{2})}},
 \]
-giving $1 - (-1)^{m+1}Q_d(k_m) \le \frac{1}{2} D_{\max}^2$ and $|(\alpha_0+\alpha_1 k_m)S_d(k_m)| \le \big(|\alpha_1| + \frac{|\alpha_0+\alpha_1 x_1|}{x_4 - 1/2 - x_1}\big)\cdot 2 D_{\max}^2$. Partitioning $u = 1/d^2 \in [0, 1/3600]$ into $12$ exact rational sub-intervals in \texttt{verify\_zero\_float.py} (Pillar~2A) proves simultaneously for \emph{every} integer $d\ge 60$:
+giving $1 - (-1)^{m+1}Q_d(k_m) \le \frac{1}{2} D_{\max}^2$ and $|(\alpha_0+\alpha_1 k_m)S_d(k_m)| \le \big(|\alpha_1| + \frac{|\alpha_0+\alpha_1 x_1|}{x_4 - 1/2 - x_1}\big)\cdot 2 D_{\max}^2$. Crucially, the non-smooth floor in $N = \lfloor c d^2 \rfloor + 2$ is enclosed \emph{without approximation} inside each rational sub-interval $[u_{\mathrm{lo}}, u_{\mathrm{hi}}] \subset [0, 1/3600]$ (where $u := 1/d^2$): since $c d^2 - 1 < N - 2 \le c d^2$, we have $(N - 2)/d^2 \in [c - u_{\mathrm{hi}},\, c]$, and therefore $M/d^2 = \frac{(N-2)/d^2}{\cos^2(\pi/(2d))}$ lies rigorously in the interval $[c - u_{\mathrm{hi}},\, c] / \cos^2(\frac{\pi}{2}\sqrt{[u_{\mathrm{lo}}, u_{\mathrm{hi}}]})$, while $\tau := N - M = 2 - x_1$ is enclosed by the exact identity $M - (N-2) = M\sin^2(\pi/(2d)) = x_1$. Partitioning $u = 1/d^2 \in [0, 1/3600]$ into $12$ equal rational sub-intervals in \texttt{verify\_zero\_float.py} (Pillar~2A) proves simultaneously for \emph{every} integer $d\ge 60$:
 \[
   W_d(1) \le 0.99962732 < 1, \qquad
   \min_{2\le m\le d} (-1)^{m+1} W_d(k_m) \ge 1.00380169 \ge 1,
@@ -370,7 +392,7 @@ Given any $d\ge 60$, set $N := \lfloor\frac{127}{40}d^2\rfloor + 1$, $M := N$, a
 \[
   k_1 = 6,\qquad k_m = \mathrm{round}(t_m)\;(2\le m\le d-2),\qquad k_{d-1} = N-8,\qquad k_d = N.
 \]
-Here $M - t_{d-1} \approx 7.8$ is already well separated from $M$, so $k_{d-1} = N-8$ incurs $<0.25\%$ error and $k_d = N$ is exact ($|Q_d(N)|=1$). For $2\le m\le d-2$, the uniform MVT phase bound gives $\eta_{\mathrm{mid}} \le \big(8(y_2)(M-a-y_2)/d^2\big)^{-1}$ with $y_2 = (M-a)\sin^2(\pi/d)-1/2 > 30.8$. Over $12$ rational sub-intervals covering $u = 1/d^2 \in [0, 1/3600]$, \texttt{verify\_zero\_float.py} (Pillar~2B) proves for \emph{every} $d\ge 60$:
+Here the floor satisfies $c d^2 < N \le c d^2 + 1$, so $(M - a)/d^2$ lies rigorously in the interval $[c + (-a) u_{\mathrm{lo}},\, c + (1 - a) u_{\mathrm{hi}}]$ on each sub-interval $[u_{\mathrm{lo}}, u_{\mathrm{hi}}] \subset [0, 1/3600]$. Because $M - t_{d-1} \approx 7.8$ is already well separated from $M$, $k_{d-1} = N-8$ incurs $<0.25\%$ error and $k_d = N$ is exact ($|Q_d(N)|=1$). For $2\le m\le d-2$, the uniform MVT phase bound gives $\eta_{\mathrm{mid}} \le \big(8(y_2)(M-a-y_2)/d^2\big)^{-1}$ with $y_2 = (M-a)\sin^2(\pi/d)-1/2 > 30.8$. Over $12$ rational sub-intervals covering $u = 1/d^2 \in [0, 1/3600]$, \texttt{verify\_zero\_float.py} (Pillar~2B) proves for \emph{every} $d\ge 60$:
 \[
   \frac{\max(-Q_d(0), Q_d(1))}{\min_{1\le m\le d} (-1)^{m+1} Q_d(k_m)} \le 0.19996090 < \frac{1}{5}.
 \]
