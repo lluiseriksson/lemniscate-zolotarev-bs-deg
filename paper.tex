@@ -21,7 +21,7 @@
 \DeclareMathOperator{\adeg}{\widetilde{deg}}
 \DeclareMathOperator{\AGM}{AGM}
 
-\title{\textbf{Gauss's Lemniscate Constant, a Second-Order Genus-1 to Genus-0 Zolotarev Phase Transition, and Sharp All-Degree Block-Sensitivity Bounds for Boolean Functions}}
+\title{\textbf{Gauss's Lemniscate Constant, a Genus-1 to Genus-0 Zolotarev Threshold, and Sharp All-Degree Block-Sensitivity Bounds for Boolean Functions}}
 \author{Lluis Eriksson}
 \date{December 2026}
 
@@ -31,7 +31,7 @@
 \begin{abstract}
 We determine the exact asymptotic phase diagram of the univariate Nisan--Szegedy polynomial symmetrization problem across the entire approximation-error spectrum $\varepsilon \in [0, 1/2)$, and derive sharp, unconditional all-degree upper bounds relating Boolean block sensitivity $\bs(f)$ to exact polynomial degree $\degf(f)$, sensitivity $s(f)$, $\varepsilon$-approximate degree $\adeg_\varepsilon(f)$, and quantum query complexity $Q_\varepsilon(f)$.
 
-In the continuous-tail formulation ($p \in \mathbb{R}[x]_{\le d}$ with $p(0) \le \varepsilon$, $p(1) \ge 1-\varepsilon$, and $p(x) \in [-\varepsilon, 1+\varepsilon]$ on $[2, n]$), the exact asymptotic constant $c_{\mathrm{cont}}(\varepsilon) := \lim_{d\to\infty} n_{\mathrm{cont}}(d;\varepsilon)/d^2$ exhibits a sharp spectral-curve phase transition at the explicit critical threshold
+In the continuous-tail formulation ($p \in \mathbb{R}[x]_{\le d}$ with $p(0) \le \varepsilon$, $p(1) \ge 1-\varepsilon$, and $p(x) \in [-\varepsilon, 1+\varepsilon]$ on $[2, n]$), the exact asymptotic constant $c_{\mathrm{cont}}(\varepsilon) := \lim_{d\to\infty} n_{\mathrm{cont}}(d;\varepsilon)/d^2$ exhibits a sharp spectral-curve threshold at
 \[
   \delta_c = \cos\!\big((2-\sqrt{3})\pi\big), \qquad \varepsilon_c = \frac{1-\delta_c}{2(1+\delta_c)} = 0.100192929519\dots, \qquad c_{\mathrm{cont}}(\varepsilon_c) = \frac{4(2\sqrt{3}+3)}{3\pi^2}.
 \]
@@ -43,7 +43,7 @@ where $\varpi = \pi / \AGM(1,\sqrt{2}) = 2.622057554292\dots$ is Gauss's lemnisc
 \[
   c_{\mathrm{cont}}(\varepsilon) = \frac{2}{\pi\arcsin\!\left(\frac{1-2\varepsilon}{1+2\varepsilon}\right)} \qquad \big(\varepsilon_c \le \varepsilon < \tfrac{1}{2}\big),
 \]
-in particular $c_{\mathrm{cont}}(1/6) = 12/\pi^2$ and $c_{\mathrm{cont}}(1/3) = 2/(\pi\arcsin(1/5)) = 3.161632628450\dots$. For every $\varepsilon \in [0, \varepsilon_c)$, we prove strictly $c_{\mathrm{cont}}(\varepsilon) > c_{\mathrm{Cheb}}(\varepsilon)$ with quadratic separation $\Omega((\varepsilon_c - \varepsilon)^2)$ as $\varepsilon \to \varepsilon_c^-$, and analyze the formal genus-$1$ abelian expansion (showing exact $O(2-b)$ and logarithmic cancellations consistent with a $C^1$ second-order Ehrenfest transition).
+in particular $c_{\mathrm{cont}}(1/6) = 12/\pi^2$ and $c_{\mathrm{cont}}(1/3) = 2/(\pi\arcsin(1/5)) = 3.161632628450\dots$. Below $\varepsilon_c$, the shifted Chebyshev extremizer peaks strictly inside $(1,2)$ and drops strictly below $1$ at $x=2$; we prove strictly $\liminf_{d\to\infty} n_{\mathrm{cont}}(d;\varepsilon)/d^2 > c_{\mathrm{Cheb}}(\varepsilon)$ for every $\varepsilon \in [0,\varepsilon_c)$ via an explicit degree-$d$ surgery perturbation, and analyze the genus-$1$ abelian expansion near $\varepsilon_c^-$.
 
 Second, we establish a strict discrete-versus-continuous separation $n_{\mathrm{disc}}(d;\varepsilon) > n_{\mathrm{cont}}(d;\varepsilon)$ caused by integer-gap overshoots between consecutive grid points, certified in exact rational arithmetic at $\varepsilon \in \{0, 1/6, 1/3\}$, and classify the exact integer-grid optima $n_{\mathrm{disc}}(d;0)$ for $1 \le d \le 10$, showing that $n_{\mathrm{disc}}(d;0) = \binom{d+1}{2}$ for $1 \le d \le 6$ before breaking strictly above triangular numbers at $d = 7$ ($n_{\mathrm{disc}}(7;0) = 29 > 28$).
 
@@ -106,7 +106,7 @@ and set $c_{\mathrm{Cheb}}(\varepsilon) := \frac{2}{\pi\arcsin(\delta)}$. Then:
   \[
     \liminf_{d\to\infty} \frac{n_{\mathrm{cont}}(d;\varepsilon)}{d^2} > c_{\mathrm{Cheb}}(\varepsilon)
   \]
-  strictly; moreover, as $h := \varepsilon_c - \varepsilon \to 0^+$, the genus-$0$ Chebyshev extremizer leaves a strict $O(h^2)$ slack at $x=2$, giving a rigorous quadratic lower bound $\liminf_{d\to\infty} n_{\mathrm{cont}}(d;\varepsilon_c-h)/d^2 - c_{\mathrm{Cheb}}(\varepsilon_c-h) \ge \kappa h^2$ for an explicit constant $\kappa > 0$.
+  strictly, proved by an explicit degree-$d$ perturbation exploiting the strict drop $1 - Q_d(2) > 0$ of the shifted Chebyshev polynomial at $x=2$. In particular, at $\varepsilon = 0$, $c_{\mathrm{cont}}(0) = 4/\varpi^2 = 0.581802\dots > 4/\pi^2 = 0.405285\dots = c_{\mathrm{Cheb}}(0)$.
 \end{enumerate}
 \end{theorem}
 
@@ -303,36 +303,52 @@ As long as $x_{\max}(\delta) \ge 2$, all $d$ extrema $t_1 < \dots < t_d = n$ of 
 yielding~\eqref{eq:eps-c}, $a(\varepsilon_c) = 1 - \frac{2}{\sqrt{3}}$, and $c_{\mathrm{cont}}(\varepsilon_c) = \frac{2}{\pi(\sqrt{3}-\frac{3}{2})\pi} = \frac{4(2\sqrt{3}+3)}{3\pi^2}$.
 
 \paragraph{Strict separation below $\varepsilon_c$ ($0 \le \varepsilon < \varepsilon_c$).}
-When $\varepsilon < \varepsilon_c$, we have $\alpha < \alpha_c$, so $x_{\max}(\delta) = \frac{\pi^2 - \alpha^2}{\pi(\pi - 2\alpha)} < 2$ strictly, with $2 - x_{\max}(\delta) = \Theta(h)$ as $h := \varepsilon_c - \varepsilon \to 0^+$. Set $\sigma_0 := \sqrt{2\pi\arcsin(\delta)}$, $a_0 := -\alpha^2/\sigma_0^2$, and $c_0 := 4/\sigma_0^2 = c_{\mathrm{Cheb}}(\varepsilon)$. For the shifted Chebyshev polynomial $Q_d(x) := -T_d\!\left(1 - \frac{2(x-a_0)}{n-a_0}\right)$ at $n = c_0 d^2$, its first local maximum $t_1 = a_0 + (n-a_0)\sin^2(\frac{\pi}{2d}) \to x_{\max}(\delta) < 2$ lies strictly to the left of $2$, so at $x = 2$ it has already turned downward to
-\[
-  \lim_{d\to\infty} Q_d(2) = -\cos\!\big(\sigma_0\sqrt{2 - a_0}\big) = \cos\!\big(\sigma_0(\sqrt{2 - a_0} - \sqrt{x_{\max} - a_0})\big) =: 1 - \eta(\varepsilon) < 1,
-\]
-with $\eta(\varepsilon) = \Theta(h^2)$ as $h \to 0^+$. To prove strictly $\liminf_{d\to\infty} n_{\mathrm{cont}}(d;\varepsilon)/d^2 \ge c_0 + \kappa h^2$, consider the exact degree-$d$ polynomial
+Fix any $\varepsilon\in[0,\varepsilon_c)$ and set $\delta = \frac{1-2\varepsilon}{1+2\varepsilon}$, $\alpha = \arccos(\delta) < \alpha_c$, $\sigma_0 := \sqrt{2\pi\arcsin(\delta)}$, $a_0 := -\alpha^2/\sigma_0^2$, and $c_0 := 4/\sigma_0^2 = c_{\mathrm{Cheb}}(\varepsilon)$. Since $\alpha < \alpha_c$, the first maximum $x_{\max}(\delta) = \frac{\pi^2 - \alpha^2}{\pi(\pi - 2\alpha)}$ lies strictly in $[1,2)$. For the shifted Chebyshev polynomial $Q_d(x) := -T_d\!\left(1 - \frac{2(x-a_0)}{n-a_0}\right)$ at $n = c_0 d^2$, its first local maximum $t_1 = a_0 + (n-a_0)\sin^2(\frac{\pi}{2d})$ converges to $x_{\max}(\delta) < 2$, while $t_2 \to a_0 + 4\pi^2/\sigma_0^2 > 5$. Thus $Q_d(2) \to -\cos(\sigma_0\sqrt{2-a_0}) =: 1 - \eta(\varepsilon) < 1$ strictly.
+
+Consider the exact degree-$d$ polynomial (with $\deg(S_d) = d-1$ since $Q_d'(t_1) = 0$)
 \[
   q_d(x) := (1 - \mu)\,Q_d(x) - \nu\,(2x - 1)\,S_d(x),\qquad
   S_d(x) := \frac{(n - x)\,Q_d'(x)}{n\,(x - t_1)},
 \]
-where $\deg(S_d) = d - 1$ because $Q_d'(t_1) = 0$. At $x = 0$ and $x = 1$, we have $Q_d'(x) > 0$ and $x - t_1 < 0$, so $S_d(0) < 0$ and $S_d(1) < 0$ are bounded away from $0$ uniformly in $d$. Hence
-\[
-  q_d(0) = -(1-\mu)\delta + \nu S_d(0),\qquad
-  q_d(1) = +(1-\mu)\delta - \nu S_d(1)
-\]
-are pushed strictly below $-\delta$ and above $+\delta$, respectively, whenever $\nu \min(|S_d(0)|, |S_d(1)|) > \mu\delta$. On the tail $[2,n]$, $S_d(x)$ vanishes at every extremum $t_m$ ($m \ge 2$) of $Q_d$. Moreover, because $Q_d'(t_1) = 0$ and $Q_d''(t_1)$ is uniformly bounded, the removable singularity at $t_1$ cancels identically: $|(2x-1)S_d(x)| \le C_0$ is bounded \emph{uniformly} on $[2,n]$ and as $h \to 0^+$. Near every extremum $t_m$ ($m \ge 2$), $1 - |Q_d(x)| \asymp (x - t_m)^2 / (t_m - a_0)$ while $|(2x-1)S_d(x)| = O(|x - t_m| / \sqrt{t_m - a_0})$, so by AM--GM the bound $(1-\mu)|Q_d(x)| + \nu|(2x-1)S_d(x)| \le 1$ holds on all of $[t_2 - \Delta_0, n]$ whenever $\mu \ge c_1 \nu^2$. Meanwhile, on $[2, t_2 - \Delta_0]$, the strict drop $1 - Q_d(x) \ge \frac{1}{2}\eta(\varepsilon)$ absorbs $\nu C_0$ whenever $\nu \le \frac{1}{2C_0}\eta(\varepsilon)$. Choosing $\nu := c_2 \eta(\varepsilon) = \Theta(h^2)$ and $\mu := c_1 \nu^2 = \Theta(h^4) \ll \nu$ therefore yields $|q_d(x)| \le 1$ on all of $[2,n]$ while achieving $-q_d(0), q_d(1) \ge \delta + c_4 \eta(\varepsilon) = \delta + \Theta(h^2)$. Increasing $n$ from $c_0 d^2$ to $(c_0 + \kappa h^2) d^2$ preserves feasibility for all sufficiently large $d$, completing the proof of Theorem~\ref{thm:phase-diagram}(3).
+for small constants $\mu, \nu > 0$ depending only on $\varepsilon$. We check all three regions uniformly for all sufficiently large $d$:
+\begin{enumerate}
+  \item \emph{At $x\in\{0,1\}$:} On $[0,1] \subset [a_0, t_1)$, $Q_d'(x) \to \frac{\sigma_0\sin(\sigma_0\sqrt{x-a_0})}{2\sqrt{x-a_0}} > 0$ and $x - t_1 < 0$, so $S_d(0) \to s_0 < 0$ and $S_d(1) \to s_1 < 0$ strictly. Setting $s_* := \min(|s_0|, |s_1|) > 0$, we have for all large $d$:
+  \[
+    -q_d(0) \ge (1-\mu)\delta + \tfrac{1}{2} s_* \nu - o(1),\qquad
+    q_d(1) \ge (1-\mu)\delta + \tfrac{1}{2} s_* \nu - o(1).
+  \]
+  \item \emph{Uniform derivative bound on $[2,n]$:} Writing $x(\theta) = a_0 + (n-a_0)\sin^2(\theta/2)$ with $\theta\in[\theta(2), \pi]$, we have $Q_d(\theta) = -\cos(d\theta)$ and
+  \[
+    (n - x)\,Q_d'(x) = (n - x)\,\frac{d\sin(d\theta)}{\sqrt{(x-a_0)(n-x)}} = d\sin(d\theta)\sqrt{\frac{n-x}{x-a_0}}.
+  \]
+  Therefore, for all $x\in[2,n]$ (where $x - t_1 \ge \frac{1}{2}(2 - x_{\max}) > 0$ and $\frac{2x-1}{(x-t_1)\sqrt{x-a_0}} \le B_1(\varepsilon) < \infty$ uniformly in $d$),
+  \[
+    \big|(2x-1)S_d(x)\big| = \frac{(2x-1)\sqrt{n-x}}{n(x-t_1)\sqrt{x-a_0}}\,d\,|\sin(d\theta)| \le \frac{B_1(\varepsilon)}{\sqrt{c_0}}\,|\sin(d\theta)| =: B_2(\varepsilon)\,|\sin(d\theta)|.
+  \]
+  \item \emph{Global bound $|q_d(x)| \le 1$ on $[2,n]$:} Using $|\cos(d\theta)| = \sqrt{1 - \sin^2(d\theta)} \le 1 - \frac{1}{2}\sin^2(d\theta)$ for all $\theta\in[0,\pi]$, we obtain pointwise on \emph{every} $x\in[2,n]$:
+  \[
+    |q_d(x)| \le (1-\mu)\!\left(1 - \tfrac{1}{2}\sin^2(d\theta)\right) + \nu B_2(\varepsilon)\,|\sin(d\theta)|
+    \le 1 - \mu + \frac{\big(\nu B_2(\varepsilon)\big)^2}{2(1-\mu)},
+  \]
+  where the second inequality maximizes the quadratic $-\frac{1-\mu}{2} z^2 + \nu B_2 z$ over all $z = |\sin(d\theta)| \in [0,1]$!
+\end{enumerate}
+Choose $\nu := \min\!\left(\frac{s_* \delta}{4 B_2(\varepsilon)^2},\, \frac{1}{2 B_2(\varepsilon)}\right) > 0$ and $\mu := \nu^2 B_2(\varepsilon)^2 \le \frac{1}{4}$ (so $\mu\delta \le \frac{1}{4} s_* \nu$). Then $\frac{(\nu B_2)^2}{2(1-\mu)} \le \frac{2}{3}(\nu B_2)^2 < \mu$, so $|q_d(x)| \le 1$ holds \emph{identically} for every $x\in[2,n]$, while $-q_d(0), q_d(1) \ge \delta + \frac{1}{4} s_* \nu - o(1) > \delta$ for all sufficiently large $d$. By continuity of $Q_d(0)$ and $Q_d(1)$ in $n/d^2$, increasing $n$ from $c_0 d^2$ to $(c_0 + \rho(\varepsilon)) d^2$ for a sufficiently small $\rho(\varepsilon) > 0$ preserves $-q_d(0), q_d(1) \ge \delta$ and $|q_d|\le 1$ on $[2,n]$ for all large $d$. Hence $\liminf_{d\to\infty} n_{\mathrm{cont}}(d;\varepsilon)/d^2 \ge c_0 + \rho(\varepsilon) > c_{\mathrm{Cheb}}(\varepsilon)$. This completes the proof of Theorem~\ref{thm:phase-diagram}(3).
 
-\paragraph{Remark on the genus-$1$ abelian expansion as $\varepsilon\to\varepsilon_c^-$.}
-For $0 < \varepsilon < \varepsilon_c$, numerical LP solutions (verified at $d=40$ across $\varepsilon\in[0,\varepsilon_c]$) match the genus-$1$ abelian system
+\begin{remark}[Genus-$1$ abelian expansion near $\varepsilon_c^-$]\label{rem:g1-num}
+Numerical LP solutions at $d=40$ across $\varepsilon\in(0,\varepsilon_c)$ match the genus-$1$ abelian system
 \begin{equation}\label{eq:g1-system}
   \frac{I(a,0)}{I(a,b)} = \frac{\alpha}{\pi},\qquad
   \frac{I(1,b)}{I(a,b)} = \frac{\alpha}{\pi},\qquad
   I(u,v) := \int_u^v \frac{x_p - x}{\sqrt{(x-a)(b-x)(2-x)}}\,dx,
 \end{equation}
-with $c_{\mathrm{cont}}(\varepsilon) = (I(a,b)/\pi)^2$. Formally expanding as $e := 2 - b \to 0^+$ with $L := 2 - a$ gives $2 - x_p = \frac{e}{2} + \frac{e^2}{16L} + O(e^3)$ and
+with $c_{\mathrm{cont}}(\varepsilon) = (I(a,b)/\pi)^2$. Formally expanding~\eqref{eq:g1-system} as $e := 2 - b \to 0^+$ with $L := 2 - a$ gives $2 - x_p = \frac{e}{2} + \frac{e^2}{16L} + O(e^3)$ and
 \begin{align*}
   \frac{s - (2 - x_p)}{\sqrt{s(s-e)}}
   &= \left(1 - \frac{e}{2s} - \frac{e^2}{16Ls} + O(e^3)\right)\!\left(1 + \frac{e}{2s} + \frac{3e^2}{8s^2} + O(e^3)\right) \\
   &= 1 + e^2\left(\frac{1}{8s^2} - \frac{1}{16Ls}\right) + O(e^3).
 \end{align*}
-Both the $O(e)$ integrand term and the near-endpoint logarithmic $s^{-1}$ term cancel identically, yielding the analytic expansion $I(a,b) = 2\sqrt{L} - \frac{e}{2\sqrt{L}} + O(e^2)$ and matching our rigorous $\Omega(h^2)$ lower bound; numerical evaluation of~\eqref{eq:g1-system} for $h\in[2\times 10^{-4}, 2\times 10^{-2}]$ yields $(c_{\mathrm{G1}}(\varepsilon_c-h) - c_{\mathrm{Cheb}}(\varepsilon_c-h))/h^2 \to 17.07$ (corresponding to a second-derivative jump $\Delta c''(\varepsilon_c^-) \approx 34.14$).
+Both the $O(e)$ integrand term and the near-endpoint logarithmic $s^{-1}$ term cancel identically, yielding $I(a,b) = 2\sqrt{L} - \frac{e}{2\sqrt{L}} + O(e^2)$; numerical evaluation of~\eqref{eq:g1-system} for $h = \varepsilon_c - \varepsilon \in [2\times 10^{-4}, 2\times 10^{-2}]$ shows $(c_{\mathrm{G1}}(\varepsilon_c-h) - c_{\mathrm{Cheb}}(\varepsilon_c-h))/h^2 \to 17.07$, indicating a $C^1$ second-order Ehrenfest-type transition with curvature jump $\Delta c''(\varepsilon_c^-) \approx 34.14$.
+\end{remark}
 
 \section{One-Root Chebyshev Surgery and All-Degree Discrete Bounds}
 
@@ -371,19 +387,31 @@ Given any integer $d\ge 60$, let $N := \lfloor\frac{293}{500}d^2\rfloor + 2$. A 
 \end{equation}
 so that $x_{d-1} = M\cos^2(\frac{\pi}{2d}) = N - 2$ is an \emph{exact integer} (zero rounding error and $S_d(N-2)=0$ identically!), while $N = M + \tau$ with $\tau = 2 - x_1 \approx 0.56 > 0$ lies strictly in the hyperbolic growth region $|Q_d(N)| = \cosh(d\operatorname{arccosh}(1 + 2\tau/M)) > 3.5$.
 
-We fix $\gamma = \frac{43}{2000} = 0.0215$ in~\eqref{eq:W-def}--\eqref{eq:a0-a1} and evaluate $W_d$ at the $d$ strictly increasing integers
+We fix $\gamma = \frac{43}{2000} = 0.0215$ in~\eqref{eq:W-def}--\eqref{eq:a0-a1} and evaluate $W_d$ at the $d$ strictly increasing integer nodes $k_1 < k_2 < \dots < k_d$ defined by
 \begin{align*}
-  k_0 &= 2,\quad k_2 = 6,\quad k_3 = 13,\quad k_m = \mathrm{round}(x_m)\;(4\le m\le d-4),\\
-  k_{d-3} &= N-14,\quad k_{d-2} = N-6,\quad k_{d-1} = N-2,\quad k_d = N.
+  k_1 &= 2,\quad k_2 = 6,\quad k_3 = 13,\quad k_m = \mathrm{round}(x_m)\;(4\le m\le d-4),\\
+  k_{d-3} &= N-14,\quad k_{d-2} = N-6,\quad k_{d-1} = N-2,\quad k_d = N,
 \end{align*}
-For every interior index $4\le m\le d-4$, writing $x(\theta) = M\sin^2(\theta/2)$ with $x'(\theta) = \sqrt{x(M-x)}$, the Mean Value Theorem with $|k_m - x_m| \le 1/2$ bounds the phase error uniformly by
+so that the target sign at $k_m$ is $(-1)^{m+1}$ for every $m=1,\dots,d$ (matching $W_d(k_1) = W_d(2) = +1$).
+
+We state the self-contained analytic error bounds for all interior indices $4\le m\le d-4$. Write $x(\theta) = M\sin^2(\theta/2)$ ($\theta\in[0,\pi]$), so $x'(\theta) = \sqrt{x(M-x)}$, $x_m = x(\theta_m)$ with $\theta_m = m\pi/d$, and $k_m = x(\phi_m)$. Because $|k_m - x_m| \le 1/2$ and both $x_m \ge x_4$ and $M - x_m \ge x_4$ for all $4\le m\le d-4$, every point $x$ between $x_m$ and $k_m$ satisfies $x(M-x) \ge y_4(M - y_4)$ where $y_4 := x_4 - \frac{1}{2}$. By the Mean Value Theorem,
 \[
-  d|\phi_m - \theta_m| \le D_{\max} := \frac{d}{2\sqrt{(x_4 - \tfrac{1}{2})(M - x_4 + \tfrac{1}{2})}},
+  d|\phi_m - \theta_m| \le \frac{d\,|k_m - x_m|}{\min_{x\in[y_4, M-y_4]} \sqrt{x(M-x)}} \le \frac{d}{2\sqrt{y_4(M - y_4)}} =: D_{\max}.
 \]
-giving $1 - (-1)^{m+1}Q_d(k_m) \le \frac{1}{2} D_{\max}^2$ and $|(\alpha_0+\alpha_1 k_m)S_d(k_m)| \le \big(|\alpha_1| + \frac{|\alpha_0+\alpha_1 x_1|}{x_4 - 1/2 - x_1}\big)\cdot 2 D_{\max}^2$. Crucially, the non-smooth floor in $N = \lfloor c d^2 \rfloor + 2$ is enclosed \emph{without approximation} inside each rational sub-interval $[u_{\mathrm{lo}}, u_{\mathrm{hi}}] \subset [0, 1/3600]$ (where $u := 1/d^2$): since $c d^2 - 1 < N - 2 \le c d^2$, we have $(N - 2)/d^2 \in [c - u_{\mathrm{hi}},\, c]$, and therefore $M/d^2 = \frac{(N-2)/d^2}{\cos^2(\pi/(2d))}$ lies rigorously in the interval $[c - u_{\mathrm{hi}},\, c] / \cos^2(\frac{\pi}{2}\sqrt{[u_{\mathrm{lo}}, u_{\mathrm{hi}}]})$, while $\tau := N - M = 2 - x_1$ is enclosed by the exact identity $M - (N-2) = M\sin^2(\pi/(2d)) = x_1$. Partitioning $u = 1/d^2 \in [0, 1/3600]$ into $12$ equal rational sub-intervals in \texttt{verify\_zero\_float.py} (Pillar~2A) proves simultaneously for \emph{every} integer $d\ge 60$:
+Consequently, $(-1)^{m+1} Q_d(k_m) = \cos\big(d(\phi_m - \theta_m)\big) \ge 1 - \frac{1}{2} D_{\max}^2$. For the surgery correction term $(\alpha_0 + \alpha_1 k_m) S_d(k_m)$ at $k_m \in [y_4, M-y_4]$, we have
+\[
+  |Q_d'(k_m)| = \frac{d\,|\sin(d\phi_m)|}{\sqrt{k_m(M-k_m)}}
+  = \frac{d\,|\sin(d(\phi_m - \theta_m))|}{\sqrt{k_m(M-k_m)}}
+  \le \frac{d}{\sqrt{y_4(M-y_4)}}\,D_{\max} = 2 D_{\max}^2,
+\]
+and using $\frac{M-k_m}{M} \le 1$ together with the algebraic identity $\frac{\alpha_0 + \alpha_1 k_m}{k_m - x_1} = \alpha_1 + \frac{\alpha_0 + \alpha_1 x_1}{k_m - x_1}$ yields the explicit uniform bound
+\begin{equation}\label{eq:interior-bound}
+  (-1)^{m+1} W_d(k_m) \ge (1+\gamma)\!\left(1 - \frac{1}{2}D_{\max}^2\right) - \left(|\alpha_1| + \frac{|\alpha_0 + \alpha_1 x_1|}{y_4 - x_1}\right)\cdot 2 D_{\max}^2.
+\end{equation}
+Crucially, the non-smooth floor in $N = \lfloor c d^2 \rfloor + 2$ is enclosed \emph{without approximation} inside each rational sub-interval $[u_{\mathrm{lo}}, u_{\mathrm{hi}}] \subset [0, 1/3600]$ (where $u := 1/d^2$): since $c d^2 - 1 < N - 2 \le c d^2$, we have $(N - 2)/d^2 \in [c - u_{\mathrm{hi}},\, c]$, and therefore $M/d^2 = \frac{(N-2)/d^2}{\cos^2(\pi/(2d))}$ lies rigorously in $[c - u_{\mathrm{hi}},\, c] / \cos^2(\frac{\pi}{2}\sqrt{[u_{\mathrm{lo}}, u_{\mathrm{hi}}]})$, while $\tau := N - M = 2 - x_1$ is enclosed by the exact identity $M - (N-2) = M\sin^2(\pi/(2d)) = x_1$. Partitioning $u = 1/d^2 \in [0, 1/3600]$ into $12$ equal rational sub-intervals in \texttt{verify\_zero\_float.py} (Pillar~2A) evaluates~\eqref{eq:interior-bound} together with the $6$ explicit boundary nodes $k_2, k_3, k_{d-3}, k_{d-2}, k_{d-1}, k_d$ and proves simultaneously for \emph{every} integer $d\ge 60$:
 \[
   W_d(1) \le 0.99962732 < 1, \qquad
-  \min_{2\le m\le d} (-1)^{m+1} W_d(k_m) \ge 1.00380169 \ge 1,
+  \min_{1\le m\le d} (-1)^{m+1} W_d(k_m) \ge 1.00380169 \ge 1,
 \]
 together with strict ordering $2 < 6 < 13 < k_4 < \dots < k_{d-4} < N-14 < N-6 < N-2 < N$. By Lemma~\ref{lem:lagrange}(2), no degree-$d$ polynomial satisfies~\eqref{eq:q-disc} at $b = N$, so $\bs(f) \le N-1 \le \frac{293}{500}\degf(f)^2 + 1$. Combining with Huang's Sensitivity Theorem $\degf(f) \le s(f)^2$~\cite{Huang19} and the polynomial method $\degf(f) \le 2 Q_E(f)$~\cite{BBCMdW01} gives~\eqref{eq:bs-sens} and~\eqref{eq:qe-bs}.
 
@@ -392,7 +420,11 @@ Given any $d\ge 60$, set $N := \lfloor\frac{127}{40}d^2\rfloor + 1$, $M := N$, a
 \[
   k_1 = 6,\qquad k_m = \mathrm{round}(t_m)\;(2\le m\le d-2),\qquad k_{d-1} = N-8,\qquad k_d = N.
 \]
-Here the floor satisfies $c d^2 < N \le c d^2 + 1$, so $(M - a)/d^2$ lies rigorously in the interval $[c + (-a) u_{\mathrm{lo}},\, c + (1 - a) u_{\mathrm{hi}}]$ on each sub-interval $[u_{\mathrm{lo}}, u_{\mathrm{hi}}] \subset [0, 1/3600]$. Because $M - t_{d-1} \approx 7.8$ is already well separated from $M$, $k_{d-1} = N-8$ incurs $<0.25\%$ error and $k_d = N$ is exact ($|Q_d(N)|=1$). For $2\le m\le d-2$, the uniform MVT phase bound gives $\eta_{\mathrm{mid}} \le \big(8(y_2)(M-a-y_2)/d^2\big)^{-1}$ with $y_2 = (M-a)\sin^2(\pi/d)-1/2 > 30.8$. Over $12$ rational sub-intervals covering $u = 1/d^2 \in [0, 1/3600]$, \texttt{verify\_zero\_float.py} (Pillar~2B) proves for \emph{every} $d\ge 60$:
+Here the floor satisfies $c d^2 < N \le c d^2 + 1$, so $(M - a)/d^2$ lies rigorously in $[c + (-a) u_{\mathrm{lo}},\, c + (1 - a) u_{\mathrm{hi}}]$ on each sub-interval $[u_{\mathrm{lo}}, u_{\mathrm{hi}}] \subset [0, 1/3600]$. Because $M - t_{d-1} \approx 7.8$ is already well separated from $M$, $k_{d-1} = N-8$ incurs $<0.25\%$ error and $k_d = N$ is exact ($|Q_d(N)|=1$). For every $2\le m\le d-2$, setting $y_2 := (M-a)\sin^2(\pi/d) - \frac{1}{2} > 30.8$, the identical MVT phase bound gives $d|\phi_m - \theta_m| \le \frac{d}{2\sqrt{y_2(M-a-y_2)}}$, hence
+\[
+  (-1)^{m+1} Q_d(k_m) \ge 1 - \frac{d^2}{8\,y_2(M - a - y_2)}.
+\]
+Over $12$ equal rational sub-intervals covering $u = 1/d^2 \in [0, 1/3600]$, \texttt{verify\_zero\_float.py} (Pillar~2B) proves for \emph{every} $d\ge 60$:
 \[
   \frac{\max(-Q_d(0), Q_d(1))}{\min_{1\le m\le d} (-1)^{m+1} Q_d(k_m)} \le 0.19996090 < \frac{1}{5}.
 \]
