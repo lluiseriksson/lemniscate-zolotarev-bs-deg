@@ -1,0 +1,7 @@
+name = "LemniscateBsDeg"
+version = "0.1.0"
+defaultTargets = ["LemniscateBsDeg"]
+
+[[lean_lib]]
+name = "LemniscateBsDeg"
+moreLeanArgs = ["-DwarningAsError=true"]

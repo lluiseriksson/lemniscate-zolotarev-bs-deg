@@ -1,0 +1,13 @@
+import LemniscateBsDeg
+
+#print axioms LemniscateBsDeg.lagrange_dual_obstruction
+#print axioms LemniscateBsDeg.witness_alternation_contradiction
+#print axioms LemniscateBsDeg.bs_le_sensitivity_fourth
+#print axioms LemniscateBsDeg.exact_quantum_query_lb
+#print axioms LemniscateBsDeg.quantum_query_third_lb
+#print axioms LemniscateBsDeg.exact_constant_dominance_chains
+#print axioms LemniscateBsDeg.cert_eps0_d14
+#print axioms LemniscateBsDeg.cert_eps3_d10
+#print axioms LemniscateBsDeg.sharp_primal_eps0_d7
+#print axioms LemniscateBsDeg.sharp_dual_eps0_d7
+#print axioms LemniscateBsDeg.triangular_break_at_d7
